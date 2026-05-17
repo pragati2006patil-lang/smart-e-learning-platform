@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Elevate - Modern E-Learning Platform</title>
+    <title>Elevate - DBMS E-Learning Platform</title>
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
@@ -18,20 +18,24 @@
     <nav class="navbar">
         <div class="nav-container">
             <div class="logo">
-                <i class="fa-solid fa-graduation-cap"></i> Elevate
+                <i class="fa-solid fa-graduation-cap"></i> Elevate<span class="db-badge">DBMS</span>
             </div>
             <div class="nav-links">
-                <a href="#" class="nav-link" data-target="home">Home</a>
+                <a href="#" class="nav-link active" data-target="home">Home</a>
                 <a href="#" class="nav-link" data-target="courses">Courses</a>
+                <a href="#" class="nav-link" data-target="database"><i class="fa-solid fa-database"></i> Database View</a>
                 <a href="#" class="nav-link auth-req" data-target="dashboard" style="display: none;">Dashboard</a>
-                <a href="#" class="nav-link auth-req" data-target="leaderboard" style="display: none;">Leaderboard</a>
             </div>
             <div class="nav-actions">
-                <button id="theme-toggle" class="icon-btn"><i class="fa-solid fa-moon"></i></button>
+                <button id="theme-toggle" class="icon-btn" title="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
                 <button id="login-btn" class="btn btn-outline">Login</button>
                 <div class="user-profile auth-req" style="display: none;">
-                    <img src="https://ui-avatars.com/api/?name=Student&background=6c5ce7&color=fff" alt="Profile" class="avatar">
-                    <button id="logout-btn" class="btn btn-text">Logout</button>
+                    <div class="user-meta">
+                        <span id="nav-user-name">User</span>
+                        <span id="nav-user-role" class="badge">Role</span>
+                    </div>
+                    <img src="https://ui-avatars.com/api/?name=User&background=6c5ce7&color=fff" id="nav-avatar" alt="Profile" class="avatar">
+                    <button id="logout-btn" class="icon-btn text-danger" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
                 </div>
             </div>
         </div>
@@ -43,217 +47,204 @@
         <section id="view-home" class="view active">
             <div class="hero">
                 <div class="hero-content">
-                    <h1>Unlock Your Potential with <span class="highlight">Elevate</span></h1>
-                    <p>Experience a new era of learning with AI assistance, gamified progress, and interactive courses designed just for you.</p>
+                    <h1>Next-Gen Learning Driven by <span class="highlight">Relational Data</span></h1>
+                    <p>Experience a fully functional E-Learning Platform powered by a simulated Relational Database Management System (DBMS). Explore courses, track progress, and view live database schemas.</p>
                     <div class="hero-buttons">
-                        <button class="btn btn-primary btn-large" id="hero-get-started">Get Started</button>
-                        <button class="btn btn-outline btn-large">Explore Courses</button>
+                        <button class="btn btn-primary btn-large" id="hero-get-started">Start Learning</button>
+                        <button class="btn btn-outline btn-large" id="hero-explore-db"><i class="fa-solid fa-database"></i> Explore Database</button>
                     </div>
                 </div>
                 <div class="hero-image">
-                    <div class="glass-card floating-card card-1">
+                    <div class="glass-card floating-card card-1" id="hero-ai-card" style="cursor: pointer;">
                         <i class="fa-solid fa-brain"></i> AI Assistant
                     </div>
                     <div class="glass-card floating-card card-2">
-                        <i class="fa-solid fa-fire"></i> 14 Day Streak!
+                        <i class="fa-solid fa-server"></i> Simulated DBMS
                     </div>
-                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Students learning" class="hero-img-main">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Students learning" class="hero-img-main">
                 </div>
             </div>
             <div class="features-section">
-                <h2>Why Choose Elevate?</h2>
+                <h2>Project Highlights</h2>
                 <div class="features-grid">
                     <div class="feature-card">
-                        <i class="fa-solid fa-robot feature-icon"></i>
-                        <h3>AI Study Buddy</h3>
-                        <p>Get instant answers and explanations whenever you're stuck.</p>
+                        <i class="fa-solid fa-database feature-icon"></i>
+                        <h3>Relational Schema</h3>
+                        <p>Fully normalized tables with Primary Key (PK) and Foreign Key (FK) relationships.</p>
                     </div>
                     <div class="feature-card">
-                        <i class="fa-solid fa-chart-line feature-icon"></i>
-                        <h3>Smart Analytics</h3>
-                        <p>Track your progress with detailed charts and insights.</p>
+                        <i class="fa-solid fa-users feature-icon"></i>
+                        <h3>Role-Based Access</h3>
+                        <p>Distinct experiences and data visibility for Students and Teachers.</p>
                     </div>
                     <div class="feature-card">
-                        <i class="fa-solid fa-stopwatch feature-icon"></i>
-                        <h3>Focus Mode</h3>
-                        <p>Built-in Pomodoro timer to maximize your productivity.</p>
+                        <i class="fa-solid fa-chart-pie feature-icon"></i>
+                        <h3>Data Analytics</h3>
+                        <p>Aggregating live data into rich, interactive charts and metrics.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 3. Dashboard View -->
+        <!-- 2. Database View (New for DBMS Project) -->
+        <section id="view-database" class="view">
+            <div class="container">
+                <div class="db-header">
+                    <h2><i class="fa-solid fa-server"></i> Relational Database Schema</h2>
+                    <p>This project uses a simulated relational database engine built on top of JavaScript and LocalStorage. Below are the Entity-Relationship definitions and live data tables.</p>
+                    <div class="db-actions mt-2">
+                        <button class="btn btn-outline btn-sm" onclick="dbEngine.resetDatabase(); location.reload();"><i class="fa-solid fa-rotate-right"></i> Reset DB to Default Seed</button>
+                    </div>
+                </div>
+
+                <div class="schema-tabs mt-3">
+                    <button class="tab-btn active" data-dbtab="er-diagram">Entity Relationships</button>
+                    <button class="tab-btn" data-dbtab="live-data">Live Data Tables</button>
+                </div>
+
+                <div class="tab-content">
+                    <!-- ER Diagram Tab -->
+                    <div id="dbtab-er-diagram" class="dbtab-pane active">
+                        <div class="er-grid">
+                            <!-- STUDENTS Table -->
+                            <div class="er-card">
+                                <div class="er-header">STUDENTS</div>
+                                <div class="er-row pk"><i class="fa-solid fa-key"></i> student_id <span>VARCHAR</span></div>
+                                <div class="er-row">full_name <span>VARCHAR</span></div>
+                                <div class="er-row">email <span>VARCHAR</span></div>
+                                <div class="er-row">phone <span>VARCHAR</span></div>
+                                <div class="er-row">department <span>VARCHAR</span></div>
+                                <div class="er-row">year <span>INT</span></div>
+                                <div class="er-row">password <span>VARCHAR</span></div>
+                            </div>
+                            
+                            <!-- TEACHERS Table -->
+                            <div class="er-card">
+                                <div class="er-header">TEACHERS</div>
+                                <div class="er-row pk"><i class="fa-solid fa-key"></i> teacher_id <span>VARCHAR</span></div>
+                                <div class="er-row">teacher_name <span>VARCHAR</span></div>
+                                <div class="er-row">specialization <span>VARCHAR</span></div>
+                                <div class="er-row">email <span>VARCHAR</span></div>
+                                <div class="er-row">password <span>VARCHAR</span></div>
+                            </div>
+
+                            <!-- COURSES Table -->
+                            <div class="er-card">
+                                <div class="er-header">COURSES</div>
+                                <div class="er-row pk"><i class="fa-solid fa-key"></i> course_id <span>VARCHAR</span></div>
+                                <div class="er-row">course_name <span>VARCHAR</span></div>
+                                <div class="er-row">category <span>VARCHAR</span></div>
+                                <div class="er-row">duration <span>INT</span></div>
+                                <div class="er-row fk"><i class="fa-solid fa-link"></i> teacher_id <span>VARCHAR (FK)</span></div>
+                                <div class="er-row">thumbnail <span>VARCHAR</span></div>
+                            </div>
+
+                            <!-- ENROLLMENTS Table -->
+                            <div class="er-card">
+                                <div class="er-header">ENROLLMENTS</div>
+                                <div class="er-row pk"><i class="fa-solid fa-key"></i> enrollment_id <span>VARCHAR</span></div>
+                                <div class="er-row fk"><i class="fa-solid fa-link"></i> student_id <span>VARCHAR (FK)</span></div>
+                                <div class="er-row fk"><i class="fa-solid fa-link"></i> course_id <span>VARCHAR (FK)</span></div>
+                                <div class="er-row">enrollment_date <span>DATE</span></div>
+                                <div class="er-row">progress <span>INT</span></div>
+                                <div class="er-row">status <span>VARCHAR</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Data Tables Tab -->
+                    <div id="dbtab-live-data" class="dbtab-pane">
+                        <div class="table-selector mb-3">
+                            <label>Select Table to View: </label>
+                            <select id="db-table-select" class="form-control" style="width: 200px; display: inline-block;">
+                                <option value="STUDENTS">STUDENTS</option>
+                                <option value="TEACHERS">TEACHERS</option>
+                                <option value="COURSES">COURSES</option>
+                                <option value="ENROLLMENTS">ENROLLMENTS</option>
+                            </select>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="sql-table" id="live-sql-table">
+                                <!-- Populated by JS -->
+                                <thead><tr><th>Select a table</th></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Course Catalog View -->
+        <section id="view-courses" class="view">
+            <div class="container">
+                <div class="course-header">
+                    <h2>Explore Courses <span class="badge" id="total-courses-badge">0</span></h2>
+                    <div class="search-bar">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" id="course-search" placeholder="Search by course name or category (SQL LIKE simulation)...">
+                    </div>
+                </div>
+                
+                <div class="category-filters" id="course-categories">
+                    <button class="filter-btn active" data-filter="All">All</button>
+                    <!-- Populated dynamically -->
+                </div>
+
+                <div class="course-grid" id="course-catalog-grid">
+                    <!-- Populated dynamically from COURSES table -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Dashboard View -->
         <section id="view-dashboard" class="view">
             <div class="dashboard-layout">
                 <!-- Sidebar -->
                 <aside class="dashboard-sidebar">
                     <div class="user-info">
-                        <img src="https://ui-avatars.com/api/?name=Student&background=6c5ce7&color=fff" alt="Profile" class="avatar-large">
-                        <h3 id="student-name">Alex Johnson</h3>
-                        <p class="user-level">Level 5 Scholar</p>
+                        <img src="https://ui-avatars.com/api/?name=Student&background=6c5ce7&color=fff" id="sidebar-avatar" alt="Profile" class="avatar-large">
+                        <h3 id="sidebar-name">User</h3>
+                        <p class="user-level" id="sidebar-role">Role</p>
                     </div>
-                    <nav class="sidebar-nav">
-                        <a href="#" class="sidebar-link active" data-tab="overview"><i class="fa-solid fa-house"></i> Overview</a>
-                        <a href="#" class="sidebar-link" data-tab="analytics"><i class="fa-solid fa-chart-pie"></i> Analytics</a>
-                        <a href="#" class="sidebar-link" data-tab="assignments"><i class="fa-solid fa-list-check"></i> Assignments</a>
-                        <a href="#" class="sidebar-link" data-tab="certificates"><i class="fa-solid fa-certificate"></i> Certificates</a>
+                    
+                    <!-- Student Navigation -->
+                    <nav class="sidebar-nav" id="nav-student" style="display: none;">
+                        <a href="#" class="sidebar-link active" data-tab="overview"><i class="fa-solid fa-house"></i> My Learning</a>
+                        <a href="#" class="sidebar-link" data-tab="analytics"><i class="fa-solid fa-chart-pie"></i> Platform Analytics</a>
                         <a href="#" class="sidebar-link" data-tab="planner"><i class="fa-solid fa-calendar-days"></i> Planner</a>
+                    </nav>
+
+                    <!-- Teacher Navigation -->
+                    <nav class="sidebar-nav" id="nav-teacher" style="display: none;">
+                        <a href="#" class="sidebar-link active" data-tab="teacher-courses"><i class="fa-solid fa-chalkboard-user"></i> My Courses</a>
+                        <a href="#" class="sidebar-link" data-tab="teacher-students"><i class="fa-solid fa-users"></i> Enrolled Students</a>
+                        <a href="#" class="sidebar-link" data-tab="analytics"><i class="fa-solid fa-chart-pie"></i> Platform Analytics</a>
                     </nav>
                 </aside>
 
                 <!-- Dashboard Main -->
                 <div class="dashboard-main">
                     <header class="dashboard-header">
-                        <h2>Welcome back, Alex! 👋</h2>
+                        <h2 id="dashboard-welcome">Welcome back! 👋</h2>
                         <div class="streak-badge">
                             <i class="fa-solid fa-fire"></i> <span id="streak-count">7</span> Day Streak
                         </div>
                     </header>
 
-                    <!-- Overview Tab -->
+                    <!-- STUDENT TABS -->
                     <div id="tab-overview" class="dashboard-tab active">
-                        <div class="stats-grid">
-                            <div class="stat-card">
-                                <div class="stat-icon bg-blue"><i class="fa-solid fa-book-open"></i></div>
-                                <div class="stat-details">
-                                    <h4>Courses in Progress</h4>
-                                    <p class="stat-value">3</p>
-                                </div>
-                            </div>
-                            <div class="stat-card">
-                                <div class="stat-icon bg-green"><i class="fa-solid fa-check-double"></i></div>
-                                <div class="stat-details">
-                                    <h4>Completed Courses</h4>
-                                    <p class="stat-value">12</p>
-                                </div>
-                            </div>
-                            <div class="stat-card">
-                                <div class="stat-icon bg-purple"><i class="fa-solid fa-clock"></i></div>
-                                <div class="stat-details">
-                                    <h4>Learning Hours</h4>
-                                    <p class="stat-value">45h</p>
-                                </div>
-                            </div>
+                        <div class="stats-grid" id="student-stats">
+                            <!-- Populated by JS -->
                         </div>
-
-                        <div class="dashboard-grid-2">
-                            <!-- Progress Tracking -->
-                            <div class="card">
-                                <h3>Continue Learning</h3>
-                                <div class="course-progress-list">
-                                    <div class="progress-item" onclick="openCoursePlayer()">
-                                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Course" class="course-thumb">
-                                        <div class="progress-info">
-                                            <h4>Advanced Web Development</h4>
-                                            <p>Module 4: React Hooks</p>
-                                            <div class="progress-bar-container">
-                                                <div class="progress-bar" style="width: 65%;"></div>
-                                            </div>
-                                            <span class="progress-text">65% Complete</span>
-                                        </div>
-                                    </div>
-                                    <div class="progress-item" onclick="openCoursePlayer()">
-                                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Course" class="course-thumb">
-                                        <div class="progress-info">
-                                            <h4>Data Science Foundations</h4>
-                                            <p>Module 2: Python Basics</p>
-                                            <div class="progress-bar-container">
-                                                <div class="progress-bar" style="width: 30%;"></div>
-                                            </div>
-                                            <span class="progress-text">30% Complete</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Recommended Courses -->
-                            <div class="card">
-                                <h3>Recommended for You</h3>
-                                <p class="text-sm text-muted mb-3">Based on your interest in Programming</p>
-                                <div class="recommended-list">
-                                    <div class="recommended-item">
-                                        <div class="rec-icon"><i class="fa-brands fa-python"></i></div>
-                                        <div class="rec-details">
-                                            <h4>Machine Learning with Python</h4>
-                                            <p>Beginner friendly</p>
-                                        </div>
-                                        <button class="btn btn-outline btn-sm">View</button>
-                                    </div>
-                                    <div class="recommended-item">
-                                        <div class="rec-icon"><i class="fa-brands fa-node-js"></i></div>
-                                        <div class="rec-details">
-                                            <h4>Node.js Backend Masterclass</h4>
-                                            <p>Intermediate</p>
-                                        </div>
-                                        <button class="btn btn-outline btn-sm">View</button>
-                                    </div>
-                                </div>
+                        <div class="card mt-3">
+                            <h3>My Enrolled Courses</h3>
+                            <div class="course-progress-list" id="student-enrolled-courses">
+                                <!-- Populated by JS from ENROLLMENTS join COURSES -->
                             </div>
                         </div>
                     </div>
 
-                    <!-- Analytics Tab -->
-                    <div id="tab-analytics" class="dashboard-tab">
-                        <div class="card">
-                            <h3>Learning Analytics</h3>
-                            <div class="chart-container">
-                                <canvas id="learningChart"></canvas>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Assignments Tab -->
-                    <div id="tab-assignments" class="dashboard-tab">
-                        <div class="card">
-                            <h3>Upcoming Assignments</h3>
-                            <div class="assignment-list">
-                                <div class="assignment-item urgent">
-                                    <div class="assign-info">
-                                        <h4>Build a Weather App</h4>
-                                        <p>Advanced Web Development</p>
-                                    </div>
-                                    <div class="assign-meta">
-                                        <span class="deadline"><i class="fa-regular fa-clock"></i> Today, 11:59 PM</span>
-                                        <button class="btn btn-primary btn-sm">Submit</button>
-                                    </div>
-                                </div>
-                                <div class="assignment-item">
-                                    <div class="assign-info">
-                                        <h4>Data Analysis Project</h4>
-                                        <p>Data Science Foundations</p>
-                                    </div>
-                                    <div class="assign-meta">
-                                        <span class="deadline"><i class="fa-regular fa-clock"></i> Next Friday</span>
-                                        <button class="btn btn-outline btn-sm">View Details</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Certificates Tab -->
-                    <div id="tab-certificates" class="dashboard-tab">
-                        <div class="certificates-grid">
-                            <div class="certificate-card">
-                                <div class="cert-image">
-                                    <i class="fa-solid fa-award"></i>
-                                </div>
-                                <h4>Frontend Web Developer</h4>
-                                <p>Issued: Jan 2026</p>
-                                <button class="btn btn-outline btn-sm w-100">Download PDF</button>
-                            </div>
-                            <div class="certificate-card">
-                                <div class="cert-image">
-                                    <i class="fa-solid fa-award"></i>
-                                </div>
-                                <h4>UI/UX Fundamentals</h4>
-                                <p>Issued: Nov 2025</p>
-                                <button class="btn btn-outline btn-sm w-100">Download PDF</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Planner Tab -->
                     <div id="tab-planner" class="dashboard-tab">
                         <div class="card">
                             <div class="planner-header">
@@ -261,93 +252,84 @@
                                 <button class="btn btn-primary btn-sm" id="add-task-btn"><i class="fa-solid fa-plus"></i> Add Goal</button>
                             </div>
                             <div class="planner-list" id="planner-tasks">
-                                <div class="task-item">
-                                    <input type="checkbox" id="task1">
-                                    <label for="task1">Watch React Hooks Module (45 mins)</label>
-                                </div>
-                                <div class="task-item">
-                                    <input type="checkbox" id="task2">
-                                    <label for="task2">Complete Weather App styling</label>
-                                </div>
+                                <!-- Planner items -->
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- 4. Course Catalog View -->
-        <section id="view-courses" class="view">
-            <div class="container">
-                <div class="course-header">
-                    <h2>Explore Courses</h2>
-                    <div class="search-bar">
-                        <i class="fa-solid fa-search"></i>
-                        <input type="text" placeholder="Search for courses, skills, or mentors...">
+                    <!-- TEACHER TABS -->
+                    <div id="tab-teacher-courses" class="dashboard-tab">
+                        <div class="card">
+                            <h3>Courses I Teach</h3>
+                            <div class="table-responsive">
+                                <table class="sql-table" id="teacher-courses-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Course ID</th>
+                                            <th>Course Name</th>
+                                            <th>Category</th>
+                                            <th>Total Enrolled</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Populated by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                
-                <div class="category-filters">
-                    <button class="filter-btn active">All</button>
-                    <button class="filter-btn">Web Development</button>
-                    <button class="filter-btn">Data Science</button>
-                    <button class="filter-btn">Design</button>
-                    <button class="filter-btn">Marketing</button>
-                </div>
 
-                <div class="course-grid">
-                    <!-- Course Card 1 -->
-                    <div class="course-card" onclick="openCoursePlayer()">
-                        <div class="course-card-img">
-                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Web Dev">
-                            <span class="badge">Bestseller</span>
-                        </div>
-                        <div class="course-card-content">
-                            <div class="course-meta">
-                                <span class="category">Web Development</span>
-                                <span class="rating"><i class="fa-solid fa-star"></i> 4.8</span>
-                            </div>
-                            <h3>The Complete Full-Stack Bootcamp</h3>
-                            <p class="instructor">by Sarah Drasner</p>
-                            <div class="course-footer">
-                                <span class="duration"><i class="fa-solid fa-clock"></i> 48 Hours</span>
-                                <span class="price">$89.99</span>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Course Card 2 -->
-                    <div class="course-card" onclick="openCoursePlayer()">
-                        <div class="course-card-img">
-                            <img src="https://images.unsplash.com/photo-1561112078-7d25e05c14eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Design">
-                        </div>
-                        <div class="course-card-content">
-                            <div class="course-meta">
-                                <span class="category">Design</span>
-                                <span class="rating"><i class="fa-solid fa-star"></i> 4.9</span>
-                            </div>
-                            <h3>UI/UX Masterclass: From Zero to Hero</h3>
-                            <p class="instructor">by Gary Simon</p>
-                            <div class="course-footer">
-                                <span class="duration"><i class="fa-solid fa-clock"></i> 22 Hours</span>
-                                <span class="price">$59.99</span>
+                    <div id="tab-teacher-students" class="dashboard-tab">
+                        <div class="card">
+                            <h3>Students Enrolled in My Courses (JOIN Simulation)</h3>
+                            <div class="table-responsive">
+                                <table class="sql-table" id="teacher-students-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Student ID</th>
+                                            <th>Student Name</th>
+                                            <th>Course</th>
+                                            <th>Progress</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Populated by JS -->
+                                    </tbody>
+                                </table>
                             </div>
                         </div>
                     </div>
-                    <!-- Course Card 3 -->
-                    <div class="course-card" onclick="openCoursePlayer()">
-                        <div class="course-card-img">
-                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Data">
-                        </div>
-                        <div class="course-card-content">
-                            <div class="course-meta">
-                                <span class="category">Data Science</span>
-                                <span class="rating"><i class="fa-solid fa-star"></i> 4.7</span>
+
+                    <!-- SHARED TAB: ANALYTICS -->
+                    <div id="tab-analytics" class="dashboard-tab">
+                        <div class="stats-grid mb-3">
+                            <div class="stat-card">
+                                <div class="stat-icon bg-blue"><i class="fa-solid fa-users"></i></div>
+                                <div class="stat-details">
+                                    <h4>Total Students</h4>
+                                    <p class="stat-value" id="stat-tot-students">0</p>
+                                </div>
                             </div>
-                            <h3>Python for Data Science & Machine Learning</h3>
-                            <p class="instructor">by Jose Portilla</p>
-                            <div class="course-footer">
-                                <span class="duration"><i class="fa-solid fa-clock"></i> 35 Hours</span>
-                                <span class="price">$74.99</span>
+                            <div class="stat-card">
+                                <div class="stat-icon bg-purple"><i class="fa-solid fa-chalkboard-user"></i></div>
+                                <div class="stat-details">
+                                    <h4>Total Teachers</h4>
+                                    <p class="stat-value" id="stat-tot-teachers">0</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon bg-green"><i class="fa-solid fa-graduation-cap"></i></div>
+                                <div class="stat-details">
+                                    <h4>Total Enrollments</h4>
+                                    <p class="stat-value" id="stat-tot-enroll">0</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3>Platform Growth Analytics</h3>
+                            <div class="chart-container">
+                                <canvas id="learningChart"></canvas>
                             </div>
                         </div>
                     </div>
@@ -359,11 +341,10 @@
         <section id="view-player" class="view">
             <div class="player-layout">
                 <div class="player-main">
-                    <button class="back-btn" onclick="goBack()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                    <button class="back-btn" onclick="window.switchView('dashboard')"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</button>
                     <div class="video-container">
-                        <!-- Mock Video Player -->
                         <div class="video-placeholder">
-                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Video cover">
+                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" id="player-course-img" alt="Video cover">
                             <button class="play-button"><i class="fa-solid fa-play"></i></button>
                             <div class="video-controls">
                                 <div class="timeline"><div class="timeline-progress" style="width: 45%;"></div></div>
@@ -371,11 +352,9 @@
                                     <div class="controls-left">
                                         <i class="fa-solid fa-pause"></i>
                                         <i class="fa-solid fa-volume-high"></i>
-                                        <span>12:34 / 28:10</span>
+                                        <span>12:34 / <span id="player-duration"></span>:00</span>
                                     </div>
                                     <div class="controls-right">
-                                        <i class="fa-solid fa-closed-captioning"></i>
-                                        <i class="fa-solid fa-gear"></i>
                                         <i class="fa-solid fa-expand"></i>
                                     </div>
                                 </div>
@@ -386,123 +365,40 @@
                         <div class="tabs-header">
                             <button class="tab-btn active" data-ptab="overview">Overview</button>
                             <button class="tab-btn" data-ptab="notes">My Notes</button>
-                            <button class="tab-btn" data-ptab="forum">Discussion Forum</button>
-                            <button class="tab-btn" data-ptab="quiz">Quiz</button>
+                            <button class="tab-btn" data-ptab="quiz">Knowledge Check</button>
                         </div>
                         <div class="tab-content">
                             <!-- Overview -->
                             <div id="ptab-overview" class="ptab-pane active">
-                                <h2>Introduction to React Hooks</h2>
-                                <p>In this lesson, we will cover the fundamentals of React Hooks, focusing on useState and useEffect.</p>
+                                <h2 id="player-course-title">Course Title</h2>
+                                <p class="text-muted"><i class="fa-solid fa-chalkboard-user"></i> Taught by: <span id="player-instructor"></span></p>
+                                <p class="mt-2">Welcome to the course. Here you will learn the fundamentals and advanced concepts to master this subject.</p>
                             </div>
                             <!-- Notes -->
                             <div id="ptab-notes" class="ptab-pane">
                                 <div class="notes-area">
-                                    <textarea id="quick-notes" placeholder="Type your notes here... They will be saved automatically." rows="6"></textarea>
+                                    <textarea id="quick-notes" placeholder="Type your notes here... They will be saved to LocalStorage." rows="6"></textarea>
                                     <button class="btn btn-primary mt-2" id="save-notes-btn">Save Notes</button>
-                                </div>
-                            </div>
-                            <!-- Forum -->
-                            <div id="ptab-forum" class="ptab-pane">
-                                <div class="forum-post">
-                                    <img src="https://ui-avatars.com/api/?name=Jane&background=ff7675&color=fff" class="avatar-sm">
-                                    <div class="post-content">
-                                        <h4>Jane Doe</h4>
-                                        <p>I'm a bit confused about the dependency array in useEffect. Can someone explain?</p>
-                                        <button class="btn btn-text btn-sm mt-1">Reply</button>
-                                    </div>
-                                </div>
-                                <div class="forum-reply">
-                                    <input type="text" placeholder="Write a reply...">
-                                    <button class="btn btn-primary">Post</button>
                                 </div>
                             </div>
                             <!-- Quiz -->
                             <div id="ptab-quiz" class="ptab-pane">
                                 <div class="quiz-container">
-                                    <h3>Knowledge Check</h3>
-                                    <p>Which hook is used to manage state in a functional component?</p>
+                                    <h3>Database Checkpoint</h3>
+                                    <p>Which SQL command is used to extract data from a database?</p>
                                     <div class="quiz-options">
-                                        <label class="quiz-option"><input type="radio" name="q1"> useEffect</label>
-                                        <label class="quiz-option"><input type="radio" name="q1"> useState</label>
-                                        <label class="quiz-option"><input type="radio" name="q1"> useContext</label>
+                                        <label class="quiz-option"><input type="radio" name="q1" value="SELECT"> SELECT</label>
+                                        <label class="quiz-option"><input type="radio" name="q1" value="EXTRACT"> EXTRACT</label>
+                                        <label class="quiz-option"><input type="radio" name="q1" value="GET"> GET</label>
                                     </div>
-                                    <button class="btn btn-primary mt-3" onclick="alert('Quiz Submitted!')">Submit Answer</button>
+                                    <button class="btn btn-primary mt-3" onclick="submitQuiz()">Submit Answer</button>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="player-sidebar">
-                    <h3>Course Content</h3>
-                    <div class="module-list">
-                        <div class="module">
-                            <div class="module-header">Module 1: Getting Started <i class="fa-solid fa-chevron-down"></i></div>
-                            <div class="module-items">
-                                <div class="module-item completed"><i class="fa-solid fa-circle-check"></i> Introduction</div>
-                                <div class="module-item completed"><i class="fa-solid fa-circle-check"></i> Environment Setup</div>
-                            </div>
-                        </div>
-                        <div class="module">
-                            <div class="module-header">Module 4: React Hooks <i class="fa-solid fa-chevron-up"></i></div>
-                            <div class="module-items">
-                                <div class="module-item active"><i class="fa-regular fa-circle-play"></i> Intro to Hooks</div>
-                                <div class="module-item"><i class="fa-regular fa-circle"></i> useState in depth</div>
-                                <div class="module-item"><i class="fa-regular fa-circle"></i> useEffect practicals</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </section>
-
-        <!-- 19. Leaderboard View -->
-        <section id="view-leaderboard" class="view">
-            <div class="container leaderboard-container">
-                <h2>Global Leaderboard <i class="fa-solid fa-trophy text-yellow"></i></h2>
-                <p class="subtitle">Top learners this week</p>
-                <div class="leaderboard-card">
-                    <div class="lb-header">
-                        <div class="lb-rank">Rank</div>
-                        <div class="lb-student">Student</div>
-                        <div class="lb-score">Points</div>
-                    </div>
-                    <div class="lb-row top-1">
-                        <div class="lb-rank"><i class="fa-solid fa-crown text-yellow"></i></div>
-                        <div class="lb-student">
-                            <img src="https://ui-avatars.com/api/?name=Emma&background=fdcb6e" class="avatar-sm">
-                            Emma Watson
-                        </div>
-                        <div class="lb-score">12,450</div>
-                    </div>
-                    <div class="lb-row top-2">
-                        <div class="lb-rank">2</div>
-                        <div class="lb-student">
-                            <img src="https://ui-avatars.com/api/?name=Liam&background=b2bec3" class="avatar-sm">
-                            Liam Smith
-                        </div>
-                        <div class="lb-score">11,200</div>
-                    </div>
-                    <div class="lb-row top-3">
-                        <div class="lb-rank">3</div>
-                        <div class="lb-student">
-                            <img src="https://ui-avatars.com/api/?name=Noah&background=cd6133" class="avatar-sm">
-                            Noah Brown
-                        </div>
-                        <div class="lb-score">10,800</div>
-                    </div>
-                    <div class="lb-row me-row">
-                        <div class="lb-rank">42</div>
-                        <div class="lb-student">
-                            <img src="https://ui-avatars.com/api/?name=Student&background=6c5ce7&color=fff" class="avatar-sm">
-                            Alex Johnson (You)
-                        </div>
-                        <div class="lb-score">3,450</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
     </main>
 
     <!-- Floating Action Buttons -->
@@ -520,22 +416,44 @@
             <div class="auth-container">
                 <div class="auth-tabs">
                     <button class="auth-tab active" data-auth="login">Login</button>
-                    <button class="auth-tab" data-auth="signup">Sign Up</button>
+                    <button class="auth-tab" data-auth="signup">Register (Student)</button>
                 </div>
                 <div class="auth-form-container">
                     <form id="auth-form">
-                        <div id="name-field" class="form-group" style="display: none;">
-                            <label>Full Name</label>
-                            <input type="text" placeholder="John Doe">
+                        <!-- Signup Specific -->
+                        <div id="signup-fields" style="display: none;">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="auth-name" placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label>Department</label>
+                                <select id="auth-dept" class="form-control">
+                                    <option value="Computer Science">Computer Science</option>
+                                    <option value="Information Technology">Information Technology</option>
+                                    <option value="Data Science">Data Science</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Common Fields -->
+                        <div class="form-group">
+                            <label>Role</label>
+                            <select id="auth-role" class="form-control">
+                                <option value="STUDENT">Student</option>
+                                <option value="TEACHER">Teacher</option>
+                            </select>
                         </div>
                         <div class="form-group">
-                            <label>Email</label>
-                            <input type="email" placeholder="john@example.com" required>
+                            <label>Email / User ID</label>
+                            <input type="text" id="auth-email" placeholder="student@college.edu" required>
                         </div>
                         <div class="form-group">
                             <label>Password</label>
-                            <input type="password" placeholder="••••••••" required>
+                            <input type="password" id="auth-pass" placeholder="••••••••" required>
+                            <p class="text-sm text-muted mt-1" id="auth-hint">Hint: Seeded students use password 'password123'</p>
                         </div>
+                        <div id="auth-error" class="text-danger text-sm mb-2" style="display:none;"></div>
                         <button type="submit" class="btn btn-primary w-100" id="auth-submit-btn">Login</button>
                     </form>
                 </div>
@@ -546,16 +464,16 @@
     <!-- AI Assistant Chatbot Modal -->
     <div class="chatbot-window" id="ai-chatbot">
         <div class="chatbot-header">
-            <div><i class="fa-solid fa-robot"></i> Elevate AI Tutor</div>
+            <div><i class="fa-solid fa-robot"></i> SQL/AI Tutor</div>
             <button id="close-chat"><i class="fa-solid fa-chevron-down"></i></button>
         </div>
         <div class="chatbot-messages" id="chat-messages">
             <div class="chat-message bot">
-                Hi! I'm your AI Study Buddy. Ask me to explain a concept, summarize a video, or give you a quiz!
+                Hi! Ask me any doubt about Databases, SQL queries, or Course content!
             </div>
         </div>
         <div class="chatbot-input">
-            <input type="text" id="chat-input" placeholder="Type your question...">
+            <input type="text" id="chat-input" placeholder="Type a SQL question...">
             <button id="send-chat"><i class="fa-solid fa-paper-plane"></i></button>
         </div>
     </div>
@@ -574,39 +492,12 @@
             </div>
             <div class="timer-modes">
                 <button class="mode-btn active" data-time="25">Pomodoro</button>
-                <button class="mode-btn" data-time="5">Short Break</button>
+                <button class="mode-btn" data-time="5">Break</button>
             </div>
         </div>
     </div>
 
-    <!-- Mood Check-in Modal -->
-    <div class="modal-overlay" id="modal-mood">
-        <div class="modal mood-modal">
-            <h2>How are you feeling today?</h2>
-            <p>We'll personalize your learning journey based on your mood.</p>
-            <div class="mood-options">
-                <div class="mood-btn" data-mood="motivated">
-                    <div class="mood-emoji">🔥</div>
-                    <span>Motivated</span>
-                </div>
-                <div class="mood-btn" data-mood="tired">
-                    <div class="mood-emoji">🥱</div>
-                    <span>Tired</span>
-                </div>
-                <div class="mood-btn" data-mood="curious">
-                    <div class="mood-emoji">🤔</div>
-                    <span>Curious</span>
-                </div>
-                <div class="mood-btn" data-mood="stressed">
-                    <div class="mood-emoji">😰</div>
-                    <span>Stressed</span>
-                </div>
-            </div>
-            <button class="btn btn-text mt-3" id="skip-mood">Skip for now</button>
-        </div>
-    </div>
-
-    <!-- Chart.js for Analytics -->
+    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="script.js"></script>
 </body>
